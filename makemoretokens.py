@@ -580,7 +580,7 @@ class CharDataset(Dataset):
         return ix
 
     def decode(self, ix):
-        word = ','.join(self.itos[i] for i in ix)
+        word = ','.join(self.itos[i] for i in ix if i in self.itos)
         return word
 
     def __getitem__(self, idx):

@@ -83,10 +83,10 @@ function greedy_search_from_startpoint(db, obj::OBJ_TYPE, additional_loops=0)::V
     Returns final maximal triangle-free graph
     """
     num_commas = count(c -> c == ',', obj)
-    if num_commas != N - 1
-        return greedy_search_from_startpoint(db, empty_starting_point())
+    num_twos = count(c -> c == '2', obj)
+    if num_twos != N - 1
+        return greedy_search_from_startpoint(db, empty_starting_point(), additional_loops)
     end
-
     adjmat = zeros(Int, N, N)
 
     # Fill the upper triangular matrix
